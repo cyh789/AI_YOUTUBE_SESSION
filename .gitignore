@@ -3,3 +3,5 @@
 !.env.example
 .obsidian/workspace.json
 node_modules/
+/video_work/
+/video_output/

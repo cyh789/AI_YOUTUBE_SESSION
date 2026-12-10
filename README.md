@@ -33,14 +33,73 @@ ChatGPT와 프로젝트별 스크립트를 활용해 영상 기획부터 대본,
 
 ## 시작하기
 
+### 현재 상태
+
+- 저장소에는 40초 예제의 장면 이미지, TTS 텍스트와 WAV 오디오가 포함되어 있습니다.
+- TTS 생성과 영상 조립 계획 출력은 확인했지만, 최종 MP4 조립은 `ffmpeg`와 `ffprobe`가 없어서 아직 검증되지 않았습니다.
+- 프로젝트의 기본 목표는 10~20분 분량의 영상입니다. 40초 예제는 제작 흐름 확인용이며, 전체 목표 분량의 완성 사례는 아닙니다.
+
 ### 필요한 도구
 
 - Node.js 20.9 이상과 npm — Gemini 이미지 생성 스크립트 실행
-- Windows PowerShell과 사용 가능한 음성 — TTS 오디오 생성
+- Windows PowerShell과 `Microsoft Heami Desktop` 등 사용 가능한 한국어 음성 — TTS 오디오 생성
 - `ffmpeg`와 `ffprobe` — 이미지와 오디오를 영상으로 조립
-- Gemini API 키 — 이미지 생성 기능 사용 시
+- Gemini API 키 — 이미지 생성 기능 사용 시 (API 사용량 및 모델 할당량이 적용될 수 있음)
 
 사용할 기능에 필요한 도구만 준비하면 됩니다. 기획 문서와 대본은 별도 설치 없이 확인할 수 있습니다.
+
+### 빠른 시작: 40초 예제
+
+아래 명령은 저장소에 포함된 예제 이미지와 TTS 텍스트를 사용합니다. 이미지 생성을 새로 하지 않으면 Gemini API 키는 필요하지 않습니다. 영상 생성 단계에는 Windows PowerShell과 `ffmpeg`, `ffprobe`가 필요합니다.
+
+1. 저장소 루트에서 Node.js 의존성을 설치합니다.
+
+   ```bash
+   npm ci
+   ```
+
+2. 새 이미지를 생성할 경우에만 환경 파일을 만들고 `.env`에 Gemini API 키를 입력합니다.
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   `.env`를 편집해 `GEMINI_API_KEY` 값을 발급한 키로 바꿉니다. `.env`는 Git에서 제외됩니다.
+
+3. 이미지가 더 필요하면 이미지 생성 명령을 실행합니다. 무료 모델을 사용할 때는 영어 프롬프트를 사용하고, 이미지 안에 글자를 요청하지 마세요.
+
+   ```bash
+   npm run gemini:image -- --prompt "A clean health education studio with soft natural lighting, no labels or text" --output-dir "output/quickstart" --output-file "scene-01-hook.png"
+   ```
+
+   이 예시는 기존 샘플 이미지를 덮어쓰지 않도록 별도 폴더에 저장합니다. 영상에 사용하려면 장면 이미지 폴더에 복사하고 조립 스크립트의 파일 매핑을 확인하세요.
+
+4. 장면별 TTS 텍스트를 WAV로 변환합니다.
+
+   ```powershell
+   powershell -NoProfile -File .\tts_script\generate-tts.ps1 -InputDir "tts\40s" -OutputDir "tts_audio\40s"
+   ```
+
+   기존 WAV 파일은 기본적으로 건너뜁니다. 다시 만들려면 `-Overwrite`를 추가하세요.
+
+5. 영상 조립 전에 장면과 파일 연결을 확인합니다.
+
+   ```powershell
+   powershell -NoProfile -File .\video_script\assemble-video.ps1 -AudioDir "tts_audio\40s" -ImageDir "output\40s" -OutputFile "video_output\40s\video-40s.mp4" -PrintPlan
+   ```
+
+   계획이 맞으면 같은 명령에서 `-PrintPlan`을 제거해 MP4를 생성합니다. `ffmpeg`와 `ffprobe`가 PATH에 있어야 합니다. 기존 중간 세그먼트까지 다시 만들려면 `-Overwrite`를 추가하세요.
+
+6. 결과물을 확인하고 [40초 업로드 점검표](upload-checklist-40s.md)를 따라 업로드 전 검수합니다.
+
+PowerShell에서 `npm` 실행이 스크립트 정책 오류로 막히면 정책을 낮추는 대신 `npm.cmd ci` 및 `npm.cmd run gemini:image -- ...`를 사용해 보세요. 도구 설치 여부는 `node --version`, `npm --version`, `ffmpeg -version`, `ffprobe -version`으로 확인할 수 있습니다.
+
+### 생성 파일과 공개 기준
+
+- 대본, 장면 계획, TTS 입력 텍스트와 실행 스크립트는 재현 가능한 프로젝트 자료로 관리합니다.
+- 현재 `output/`의 대표 이미지와 `tts_audio/`의 예제 WAV는 파이프라인 예시를 위해 저장소에서 추적합니다. 공개 전에 이미지·음성에 개인정보나 공개 권한이 없는 자료가 없는지 확인하세요.
+- 생성된 영상 중간 파일과 최종 MP4는 용량이 크거나 개인 정보가 포함될 수 있으므로 Git에 추가하지 않습니다. `video_work/`와 `video_output/`은 로컬 생성물로 취급하며 `.gitignore`에 포함되어 있습니다.
+- 공개가 필요한 최종 영상은 저장소에 넣기보다 적절한 외부 배포 위치에 게시하고, README에는 공개 가능한 링크만 추가하세요.
 
 ## 공개 저장소 개인정보·보안 안내
 
@@ -72,10 +131,10 @@ Gemini 요청은 기본 TLS 인증서 검증을 사용합니다. 인증서 오�
 
 ### 의존성 설치
 
-저장소 루트에서 실행합니다.
+저장소 루트에서 잠금 파일 기준으로 설치합니다.
 
 ```bash
-npm install
+npm ci
 ```
 
 정기적으로 `npm audit`을 실행해 의존성의 알려진 취약점을 확인하세요. Gemini 이미지 생성 스크립트는 Node.js 20.9 이상이 필요합니다.
@@ -115,6 +174,8 @@ powershell -NoProfile -File .\video_script\assemble-video.ps1 -AudioDir "tts_aud
 ```
 
 계획이 맞으면 `-PrintPlan`을 빼고 실행합니다. 영상 조립 전 `ffmpeg`와 `ffprobe`를 설치하고 PATH에서 실행 가능한지 확인하세요. 새 장면 이름을 사용할 때에는 `video_script/assemble-video.ps1`의 이미지 매핑도 함께 확인해야 합니다.
+
+TTS 생성 스크립트는 Windows의 `System.Speech`를 사용하므로 Windows PowerShell 환경이 필요합니다. 지정한 음성이 설치되어 있지 않으면 스크립트가 사용할 수 있는 음성 목록을 표시합니다.
 
 ## 작업을 이어갈 때
 
