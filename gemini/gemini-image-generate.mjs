@@ -98,17 +98,17 @@ async function toPngBuffer(buffer, mimeType) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (args.insecure !== undefined) {
+    console.error("--insecure 옵션은 보안상 지원하지 않습니다. TLS 인증서 검증을 끄지 마세요.");
+    process.exit(1);
+  }
+
   const envFile = await loadEnvFile();
   const apiKey =
     process.env.GEMINI_API_KEY ||
     process.env.GOOGLE_API_KEY ||
     envFile.GEMINI_API_KEY ||
     envFile.GOOGLE_API_KEY;
-  const insecure = args.insecure === "true";
-
-  if (insecure) {
-    process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-  }
 
   if (!apiKey) {
     console.error("GEMINI_API_KEY 또는 GOOGLE_API_KEY 를 찾을 수 없습니다. .env 파일을 확인하세요.");
@@ -180,7 +180,7 @@ main().catch((error) => {
 
   if (error?.cause?.code === "SELF_SIGNED_CERT_IN_CHAIN") {
     console.error("현재 네트워크 환경의 자체 서명 인증서 때문에 HTTPS 요청이 차단되었습니다.");
-    console.error("임시로 진행하려면 --insecure true 옵션을 사용하세요.");
+    console.error("인증서 검증을 끄지 마세요. 사내 CA를 사용하는 경우 NODE_EXTRA_CA_CERTS로 신뢰할 인증서를 등록하세요.");
   }
 
   console.error(error);

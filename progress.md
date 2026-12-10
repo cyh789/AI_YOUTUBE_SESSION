@@ -717,3 +717,31 @@
 1. 'ffmpeg' 설치
 2. 'video_script/assemble-video.ps1'로 'video_output/40s/video-40s.mp4' 생성
 3. 'project-upload-checker' 기준 업로드 전 점검 마무리
+
+## Session 2026-12-10
+
+### 기본 브랜치 변경 준비
+
+- 사용자 요청: Git 기본 브랜치 이름을 `master`에서 `main`으로 변경
+- 확인 결과: GitHub 기본 브랜치와 로컬 메인 작업트리 모두 `master`로 설정되어 있었다.
+- 작업 전 상태: 작업트리 깨끗, 별도 작업트리의 작업 브랜치는 `potential-enigma`
+- 다음 작업: 로컬 브랜치 변경, 원격 브랜치 생성 및 기본 브랜치 전환, 기존 원격 `master` 삭제
+
+### 실행 결과
+
+- 메인 작업트리의 로컬 `master` 브랜치를 `main`으로 변경했다.
+- `origin/main` 브랜치를 GitHub에 생성했다.
+- GitHub 기본 브랜치를 `main`으로 변경했다.
+- 원격 `master` 브랜치를 삭제했다.
+- 기존 커밋 작성자와 커미터 이메일을 GitHub noreply 주소로 재작성했다.
+- 재작성 전 임시 변경 사항은 복원하고 임시 stash를 정리했다.
+- 최종 원격 브랜치는 `main`과 `docs/improve-youtube-readme`만 남았다.
+
+## Session 2026-12-10 — 공개 저장소 보안 점검
+
+- 저장소의 추적 파일, `.gitignore`, Gemini·TTS·영상 스크립트, 커밋 작성자 이메일을 점검했다.
+- API 키 또는 개인키 패턴의 추적 파일은 찾지 못했고, GitHub Secret Scanning 열린 알림은 0건이었다.
+- 로컬 작업 이력을 포함한 `.obsidian/workspace.json`을 제거하고 ignore 규칙을 추가했다.
+- Gemini 이미지 생성 스크립트에서 TLS 검증 비활성화 동작을 삭제하고 해당 옵션을 거부하도록 했다.
+- `sharp`, `protobufjs`, `@protobufjs/utf8`, `ws` 취약 의존성을 갱신했으며 `npm audit` 결과 취약점 0건이다.
+- README에 공개 전 개인정보·비밀 정보·TLS·의존성 점검 안내를 추가하고 PowerShell 실행 정책 우회 예시를 제거했다.
