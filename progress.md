@@ -745,4 +745,13 @@
 - Gemini 이미지 생성 스크립트에서 TLS 검증 비활성화 동작을 삭제하고 해당 옵션을 거부하도록 했다.
 - `sharp`, `protobufjs`, `@protobufjs/utf8`, `ws` 취약 의존성을 갱신했으며 `npm audit` 결과 취약점 0건이다.
 - README에 공개 전 개인정보·비밀 정보·TLS·의존성 점검 안내를 추가하고 PowerShell 실행 정책 우회 예시를 제거했다.
-- 변경 사항을 `main` 대상 PR #2로 제출했다: https://github.com/cyh789/AI_YOUTUBE_SESSION/pull/2
+- 사용자 요청에 따라 변경 사항을 `main`에 직접 푸시했다.
+- 이미 생성된 PR #2는 해당 커밋이 `main`에 포함된 결과 GitHub에서 자동으로 병합 상태가 됐다.
+- PR 작업용 `potential-enigma` 원격·로컬 브랜치를 삭제했다.
+
+## Session 2026-12-10 — 내부 코드 보안 재검토
+
+- 보안 검토 에이전트가 현재 `main` HEAD의 애플리케이션 스크립트와 저장소 설정을 확인했다.
+- 보고 기준에 맞는 취약점은 발견되지 않았다.
+- `npm audit`에서 취약점 0건, `node --check gemini/gemini-image-generate.mjs` 통과를 확인했다.
+- Windows PowerShell 실제 동작과 설치된 ffmpeg/ffprobe의 무결성은 이 환경에서 검증하지 못했다.

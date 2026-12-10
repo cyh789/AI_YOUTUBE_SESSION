@@ -410,3 +410,10 @@
 - 확인 및 조치: 공개 추적 중인 Obsidian 작업 상태 파일 제거, Gemini 스크립트의 TLS 검증 비활성화 제거, 취약 npm 의존성 4건 갱신, README에 공개 전 보안 점검 안내 추가.
 - 검증: GitHub Secret Scanning 열린 알림 0건, `npm audit` 취약점 0건. GitHub code scanning은 분석 결과가 등록되지 않아 조회할 수 없었다.
 - PR: https://github.com/cyh789/AI_YOUTUBE_SESSION/pull/2
+
+## 2026-12-10 추가 요청
+
+- 사용자는 PR 대신 `main`에 직접 커밋·푸시하고 PR 작업 브랜치가 있으면 삭제하도록 요청했다.
+- 보안 개선 커밋을 `main`에 직접 푸시했다. 이미 열린 PR #2는 해당 커밋이 기본 브랜치에 포함되어 GitHub에서 자동으로 병합 상태가 됐다.
+- 원격 및 로컬 `potential-enigma` 작업 브랜치를 삭제했다.
+- 추가 내부 코드 보안 검토 결과 보고할 취약점은 없었고, `npm audit`도 취약점 0건이었다.

@@ -613,3 +613,10 @@
 - Gemini 스크립트에 TLS 인증서를 검증하지 않도록 비활성화하는 `--insecure` 동작이 있었다. 이를 제거하고 옵션 사용도 거부하도록 변경했다.
 - `npm audit`에서 확인된 취약점 4건은 sharp 0.35.6, protobufjs 7.6.6, @protobufjs/utf8 1.1.2, ws 8.23.2로 갱신해 모두 해결했다.
 - `npm audit` 최종 결과는 취약점 0건이다. GitHub code scanning은 저장소에 분석 결과가 없어 조회할 수 없었다.
+
+### 2026-12-10 내부 코드 보안 재검토
+
+- 현재 `main` HEAD의 Node 및 PowerShell 스크립트, 네트워크·TLS 설정, 경로·프로세스 호출, 비밀 정보 처리, 의존성 구성을 대상으로 검토했다.
+- 보고 기준을 충족하는 추가 취약점은 발견되지 않았다.
+- `npm audit` 결과 취약점 0건이고 Gemini 스크립트 구문 검사도 통과했다.
+- Windows PowerShell 실제 실행과 외부 ffmpeg/ffprobe 바이너리 무결성은 현재 환경에서 확인하지 못했다.
