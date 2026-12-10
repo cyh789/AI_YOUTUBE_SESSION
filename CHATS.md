@@ -409,3 +409,4 @@
 - 사용자 요청: 공개 저장소로 공개할 때 개인정보·보안 문제가 될 부분을 확인하고 README를 개선.
 - 확인 및 조치: 공개 추적 중인 Obsidian 작업 상태 파일 제거, Gemini 스크립트의 TLS 검증 비활성화 제거, 취약 npm 의존성 4건 갱신, README에 공개 전 보안 점검 안내 추가.
 - 검증: GitHub Secret Scanning 열린 알림 0건, `npm audit` 취약점 0건. GitHub code scanning은 분석 결과가 등록되지 않아 조회할 수 없었다.
+- PR: https://github.com/cyh789/AI_YOUTUBE_SESSION/pull/2

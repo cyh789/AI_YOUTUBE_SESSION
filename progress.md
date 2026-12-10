@@ -745,3 +745,4 @@
 - Gemini 이미지 생성 스크립트에서 TLS 검증 비활성화 동작을 삭제하고 해당 옵션을 거부하도록 했다.
 - `sharp`, `protobufjs`, `@protobufjs/utf8`, `ws` 취약 의존성을 갱신했으며 `npm audit` 결과 취약점 0건이다.
 - README에 공개 전 개인정보·비밀 정보·TLS·의존성 점검 안내를 추가하고 PowerShell 실행 정책 우회 예시를 제거했다.
+- 변경 사항을 `main` 대상 PR #2로 제출했다: https://github.com/cyh789/AI_YOUTUBE_SESSION/pull/2
