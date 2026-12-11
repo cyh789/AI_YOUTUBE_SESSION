@@ -1,4 +1,4 @@
-# ChatGPT 기반 유튜브 영상 제작 프로젝트
+# ai-youtube-workflow
 
 ChatGPT와 프로젝트별 스크립트를 활용해 영상 기획부터 대본, 이미지, 내레이션, 영상 조립, 업로드 점검까지 이어가는 제작 워크플로입니다. 현재는 이미지와 TTS를 활용한 페이스리스 영상 제작을 중심으로 자료와 자동화 스크립트를 관리합니다.
 
@@ -32,6 +32,13 @@ ChatGPT와 프로젝트별 스크립트를 활용해 영상 기획부터 대본,
 | `benchmark-template.md`, `upload-checklist-40s.md` | 참고 영상 분석 및 업로드 점검 양식 |
 
 ## 시작하기
+
+저장소를 복제한 뒤 프로젝트 폴더로 이동합니다.
+
+```powershell
+git clone https://github.com/cyh789/ai-youtube-workflow.git
+cd ai-youtube-workflow
+```
 
 ### 40초 예제 조립
 
